@@ -16,7 +16,8 @@ background:#5d3a24 url("assets/cover.jpg") center 55%/cover no-repeat}
 #env .sub{position:relative;z-index:2;color:var(--beige)}
 .seal{position:relative;z-index:2;width:78px;height:78px;border-radius:50%;margin-top:70px;background:radial-gradient(circle at 35% 30%,#ead7b2,#c4a272 70%);box-shadow:0 6px 14px #0007,inset 0 0 0 5px #ffffff22;display:grid;place-items:center;color:var(--brown);font-size:1.8rem;animation:pulse 2.4s infinite}
 @keyframes pulse{50%{transform:scale(1.07)}}
-#env .hint{position:absolute;bottom:7%;z-index:2;color:var(--beige)}
+/* sits just under the wax seal in cover.jpg, on any screen shape */
+#env .hint{position:absolute;left:0;right:0;top:min(calc(55% + max(18vw,12svh) + 18px),calc(100% - 40px));padding:0 16px;text-align:center;z-index:2;color:var(--beige)}
 #env.open .flap{transform:rotateX(180deg)}
 #env.open{transform:translateY(-100%);opacity:0;pointer-events:none}
 /* hero */
@@ -24,6 +25,11 @@ background:#5d3a24 url("assets/cover.jpg") center 55%/cover no-repeat}
 .hero-name{font-family:'Great Vibes','Snell Roundhand',cursive;font-weight:400;font-style:normal;font-size:clamp(3.4rem,13vw,5rem);line-height:1.15;letter-spacing:.02em;text-shadow:0 2px 14px #2e1c1288}
 .heart{width:min(86vw,380px);filter:drop-shadow(0 8px 16px #0006)}
 .hero .meta{margin-top:22px;color:var(--beige)}
+.hero{position:relative;padding-bottom:96px}
+.scroll-down{position:absolute;left:50%;bottom:24px;margin-left:-23px;width:46px;height:46px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--beige);background:#2e1c1266;animation:nudge 1.8s ease-in-out infinite}
+.scroll-down svg{width:22px;height:22px}
+@keyframes nudge{50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.scroll-down{animation:none}}
 /* photo */
 .frame{width:min(78%,300px);aspect-ratio:2/3;margin:0 auto 34px;padding:12px;background:#fbf7ef;box-shadow:0 0 0 1px #c9b48e,0 8px 22px #3b241733}
 .frame div{width:100%;height:100%;background:linear-gradient(135deg,#6a4830,#3d2518);display:grid;place-items:center;color:var(--beige);font-style:italic;padding:14px;font-size:1rem}
